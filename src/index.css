@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base element styles shared by every screen (match the design mockups). */
+@layer base {
+  html, body, #root { height: 100%; }
+  body { margin: 0; min-width: 1280px; background: #F4F3EF; color: #1B1F24; font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif; }
+  a { color: #1F5F8B; text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: #174766; }
+  svg { display: inline; vertical-align: baseline; }
+  button { font-family: inherit; font-size: 13px; font-weight: 500; height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #DEDBD2; background: #FFFFFF; color: #1B1F24; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  input, select, textarea { font-family: inherit; font-size: 14px; color: #1B1F24; border: 1px solid #DEDBD2; border-radius: 8px; background: #FFFFFF; padding: 0 10px; height: 38px; box-sizing: border-box; }
+  textarea { padding: 10px; height: auto; resize: vertical; }
+  input[type='checkbox'] { height: 16px; width: 16px; padding: 0; accent-color: #1F5F8B; }
+  label { font-size: 13px; color: #5B616B; display: flex; flex-direction: column; gap: 5px; }
+  :focus-visible { outline: 2px solid #1F5F8B; outline-offset: 2px; }
+}
