@@ -45,6 +45,7 @@ src/
   main.jsx            entry point
   index.css           Tailwind directives and base styles
   lib/dc.jsx          DCLogic base class, css() helper, <A> link, per-screen state cache
+  i18n/               language switcher, translator and French dictionary
   components/         Sidebar, Topbar, Toast
   screens/            one file per screen
 ```
@@ -60,6 +61,27 @@ Each screen is a class that extends `DCLogic`, which is a `React.Component`:
 Each screen's state is cached in memory, so it survives moving between screens (for example, a task you add on My Day is still there when you come back).
 Transient UI is not cached. That covers modals, toasts and open forms.
 A full page reload resets everything to the sample data.
+
+### Languages (English / French)
+
+Users switch language with the EN / FR toggle in the top bar (and on the sign-in screen). The choice is saved in the browser.
+
+- `src/i18n/index.jsx` holds the language context, the switcher and the translator.
+- `src/i18n/fr.js` and `src/i18n/fr/*.js` hold the French dictionary. Keys are the English text itself, so screens keep their English markup and logic.
+- Every screen's rendered output is translated in `DCLogic.render()`. Only visible text (JSX text, `placeholder`, `aria-label`, `title`, `alt`) changes. Data values, `<option>` values and input values stay in English, so filters and comparisons keep working.
+- Text built from values uses `{0}` placeholders, e.g. `'{0} days · target {1}': '{0} jours · objectif {1}'`.
+- Dates such as `24 Sep 2026` are localized automatically. Names, places and references are left as they are.
+- Text that ends up in an editable field (an email draft, for example) must be translated when it is created, with `this.t('...')` in the screen.
+
+When you add or change screen text, add the French entry too. To list what is missing:
+
+```bash
+node scripts/extract-strings.mjs --missing
+```
+
+In dev, with French selected, `window.__i18nMissing()` in the browser console lists the text shown so far that has no translation.
+
+To add another language, add a dictionary next to `fr.js`, register it in `DICTS` and `LANGS` in `src/i18n/index.jsx`.
 
 ### Connecting a real backend
 

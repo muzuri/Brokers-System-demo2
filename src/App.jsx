@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { LanguageProvider, useTranslate } from './i18n/index.jsx';
 const MyDay = lazy(() => import('./screens/MyDay.jsx'));
 const WaitingFor = lazy(() => import('./screens/WaitingFor.jsx'));
 const Clients = lazy(() => import('./screens/Clients.jsx'));
@@ -21,10 +22,16 @@ const Login = lazy(() => import('./screens/Login.jsx'));
 
 // HashRouter works on any static host without server rewrites.
 // Switch to BrowserRouter if your server serves index.html for every path.
+function Loading() {
+  const t = useTranslate();
+  return <div className="p-8 text-[14px] text-muted">{t('Loading…')}</div>;
+}
+
 export default function App() {
   return (
+    <LanguageProvider>
     <HashRouter>
-      <Suspense fallback={<div className="p-8 text-[14px] text-muted">Loading…</div>}>
+      <Suspense fallback={<Loading />}>
       <Routes>
         <Route path="/" element={<MyDay />} />
         <Route path="/waiting" element={<WaitingFor />} />
@@ -48,5 +55,6 @@ export default function App() {
       </Routes>
       </Suspense>
     </HashRouter>
+    </LanguageProvider>
   );
 }

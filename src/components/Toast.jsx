@@ -1,9 +1,11 @@
 import React from 'react';
 import { css } from '../lib/dc.jsx';
+import { useTranslate } from '../i18n/index.jsx';
 
 // Toast notification shown at the bottom of a screen.
 export default function Toast({ message }) {
-  const V = { toast: message };
+  const t = useTranslate();
+  const V = { toast: t(message) };
   if (!message) return null;
   return (
     <>

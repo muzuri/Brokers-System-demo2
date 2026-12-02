@@ -3,6 +3,7 @@ import { DCLogic, A, css } from '../lib/dc.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import Topbar from '../components/Topbar.jsx';
 import Toast from '../components/Toast.jsx';
+import { LanguageSwitcher } from '../i18n/index.jsx';
 
 // Generated from the BrokerDesk design mockup (Login.dc.html). Logic below is the screen's state and actions;
 // view() is the markup. Replace the in-memory sample data with API calls when wiring a backend.
@@ -97,7 +98,8 @@ export default class Login extends DCLogic {
             Protected by two-step verification. All sign-ins are logged.
           </div>
         </div>
-        <div className="grow flex items-center justify-center">
+        <div className="grow flex items-center justify-center relative">
+          <LanguageSwitcher accent={V.accent} className="absolute top-[24px] right-[32px]" />
           <div className="w-[420px] bg-[#FFFFFF] border border-[#DEDBD2] rounded-[16px] p-[36px] box-border flex flex-col gap-[18px]">
             {V.is?.login ? (
               <>

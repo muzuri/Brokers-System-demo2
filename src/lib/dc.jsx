@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { LangContext, translateText, translateTree } from '../i18n/index.jsx';
 
 // Screen-file name used in the mockups -> app route.
 export const ROUTES = {
@@ -33,6 +34,9 @@ const TRANSIENT = ['toast', 'modal', 'form', 'confirmId', 'draft', 'decOpen', 'l
  * A screen defines renderVals() (state -> values and action handlers) and view(V) (markup).
  */
 export class DCLogic extends React.Component {
+  // Every screen re-renders when the language changes; its output is translated in render().
+  static contextType = LangContext;
+
   constructor(props) {
     super(props);
     this.state = {};
@@ -53,8 +57,12 @@ export class DCLogic extends React.Component {
     const key = this.cacheKey();
     if (key) screenCache[key] = this.state;
   }
+  // Translate text built in logic that ends up somewhere render() does not translate (e.g. an editable draft).
+  t(text) {
+    return translateText(text, this.context.lang);
+  }
   render() {
-    return this.view(this.renderVals());
+    return translateTree(this.view(this.renderVals()), this.context.lang);
   }
 }
 

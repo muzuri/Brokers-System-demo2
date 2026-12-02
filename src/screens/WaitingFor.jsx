@@ -34,8 +34,8 @@ export default class WaitingFor extends DCLogic {
   }
   openDraft(list) {
     const who = list[0].who;
-    const lines = list.map(i => '- ' + i.item + ' (' + i.rec + ', ' + i.client + ') - waiting ' + i.days + ' days').join('\n');
-    this.setState({ draft: { open: true, who: who, ids: list.map(i => i.id), to: list[0].email, subject: 'Outstanding items - ' + who, body: 'Dear colleagues,\n\nWe are still waiting for the following:\n\n' + lines + '\n\nPlease let us know when we can expect these.\n\nKind regards,\nKevin Rumanyika' } });
+    const lines = list.map(i => this.t('- ' + i.item + ' (' + i.rec + ', ' + i.client + ') - waiting ' + i.days + ' days')).join('\n');
+    this.setState({ draft: { open: true, who: who, ids: list.map(i => i.id), to: list[0].email, subject: this.t('Outstanding items - ' + who), body: this.t('Dear colleagues,\n\nWe are still waiting for the following:\n\n' + lines + '\n\nPlease let us know when we can expect these.\n\nKind regards,\nKevin Rumanyika') } });
   }
   renderVals() {
     const s = this.state;
